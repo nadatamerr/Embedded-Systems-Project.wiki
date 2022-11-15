@@ -19,10 +19,13 @@ The main objective of the project is to automate vehicle parking. This can be im
 
 ## Design & Implementation
 ### Hardware requirements
-| Column 1 Header | Column 2 Header | Column 3 Header |
-| --------------- | --------------- | --------------- |
-| Row 1 Column 1 | Row 1 Column 2 | Row 1 Column 3 |
-| Row 2 Column 1 | Row 2 Column 2 | Row 2 Column 3 |
+| Component | Description | Operation | Configuration | Reason for Use |
+| --------------- | --------------- | --------------- |--------------- | --------------- |
+| Nucleo STM32L432KC | Microcontroller | It is an ARM cortex M4 based MCU. It reads the sensor's data and provides control based on these data. |  | To control a singular function in a device |
+| Digilent IR
+Proximity Sensors | Infrared Sensor | It detects the presence of an object by emitting a beam of infrared light. It consists of an IR LED that emits, and a light detector for the detection of reflection. |  | Detecting the size and location of the parking space |
+| Dagu Motor Controller, Car and Battery | Robotic car | It is a 4-wheel-drive chassis with independent suspension for each of its spiked wheels. Each wheel is connected to a DC motor for 4-wheel-drive operation. | Dagu controller will be connected to the microcontroller, which will send commands to it. | Dagu car will simulate our project’s functionality on a smaller-scale. |
+| UART to Bluetooth Bridge |  | It is designed for establishing short-range wireless data communication between two microcontrollers or systems. |  | Connect to phone to get command “start”|
 | Row 3 Column 1 | Row 3 Column 2 | Row 3 Column 3 |
 ### Software Requirements 
 * **STMCubeMX**
