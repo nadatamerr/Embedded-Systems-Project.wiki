@@ -52,7 +52,5 @@ Project management, a run-time environment, build tools, source code editing, an
 ![image](https://user-images.githubusercontent.com/73887463/201927185-5002ccf6-0445-4705-974f-c822b7d881c6.png)
 
 
-### States
-
 ## References
 https://create.arduino.cc/projecthub/Techatronic/automatic-car-parking-system-project-using-arduino-ba2cb8
