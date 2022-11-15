@@ -2,6 +2,11 @@
 
 ## Group Members
 
+Mohamed Mohamed 900182267
+Nada El-Shenawy 900182782
+Nehal Fooda
+Karen Khafagy 900170445
+
 ## Abstract
 The field of automotive systems engineering's auto parking assistant systems is fresh and extremely promising. Driving is becoming increasingly difficult as congestion in modern cities increases. These methods are essential for any driver to discover a suitable parking space or to park in a small space without damaging his car or the nearby cars. The use of auto parking assistance devices could improve parking conditions overall. Additionally, a system like this can be quite helpful for elderly, disabled people and drivers who have limited mobility. The development of such systems is consequently a highly desirable project because the use of auto parking aid systems may boost parking safety.
 
@@ -22,14 +27,14 @@ The main objective of the project is to automate vehicle parking. This can be im
 ### Hardware requirements
 | Component | Description | Operation | Configuration | Reason for Use |
 | --------------- | --------------- | --------------- |--------------- | --------------- |
-| Nucleo STM32L432KC | Microcontroller | It is an ARM cortex M4 based MCU. It reads the sensor's data and provides control based on these data. |  | To control a specific function in an embedded system. |
-| Digilent IR Proximity Sensors | Infrared Sensor | It detects the presence of an object by emitting a beam of infrared light. It consists of an IR LED that emits, and a light detector for the detection of reflection. |  | Detecting the size and location of the parking space |
+| Nucleo STM32L432KC | Microcontroller | It is an ARM cortex M4 based MCU. It reads the sensor's data and provides control based on these data. | Registers configured through code with respect to the datasheet. | To control a specific function in an embedded system. |
+| Digilent IR Proximity Sensors | Infrared Sensor | It detects the presence of an object by emitting a beam of infrared light. It consists of an IR LED that emits, and a light detector for the detection of reflection. | Configured through code with respect to the datasheet. | Detecting the size and location of the parking space |
 | Dagu Motor Controller, Car and Battery | Robotic car | It is a 4-wheel-drive chassis with independent suspension for each of its spiked wheels. Each wheel is connected to a DC motor for 4-wheel-drive operation. | Dagu controller will be connected to the microcontroller, which will send commands to it. | Dagu car will simulate our project’s functionality on a smaller-scale. |
-| UART to Bluetooth Bridge |  | It is designed for establishing short-range wireless data communication between two microcontrollers or systems. |  | Connect to phone to get command “start”|
-| Connector wires |  |  |  |  |
-| USB Cable |  |  |  |  |
+| Bluetooth Device | Bluetooth connector | It is designed for establishing short-range wireless data communication between two microcontrollers or systems. | Receive commands through UART | Connect to phone to get command “start”|
+| Connector wires | Generic | - | - | To connect the components |
+| USB Cable | Generic | - | - | To connect the microcontoller to the PC |
 
-### Software Requirements 
+### Software Requirements
 * **STMCubeMX**
 
 Through a step-by-step procedure, STM32CubeMX is a graphical tool that facilitates easy configuration of STM32 microcontrollers and microprocessors along with the generation of the relating initialization C code for the Arm® Cortex®-M core ® Device Tree for the Arm® Cortex®-A core
