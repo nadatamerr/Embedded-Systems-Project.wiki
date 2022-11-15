@@ -29,14 +29,16 @@ The main objective of the project is to automate vehicle parking. This can be im
 ## Design & Implementation
 
 ### Hardware requirements
-| Component | Description | Operation | Configuration | Reason for Use |
-| --------------- | --------------- | --------------- |--------------- | --------------- |
-| Nucleo STM32L432KC | Microcontroller | It is an ARM cortex M4 based MCU. It reads the sensor's data and provides control based on these data. | Registers configured through code with respect to the datasheet. | To control a specific function in an embedded system. |
+| Component | Description | Operation | Configuration | Reason for Use | Photo |
+| --------------- | --------------- | --------------- |--------------- | --------------- | --------------- |
+| Nucleo STM32L432KC | Microcontroller | It is an ARM cortex M4 based MCU. It reads the sensor's data and provides control based on these data. | Registers configured through code with respect to the datasheet. | To control a specific function in an embedded system. | |
 | Digilent IR Proximity Sensors | Infrared Sensor | It detects the presence of an object by emitting a beam of infrared light. It consists of an IR LED that emits, and a light detector for the detection of reflection. | Configured through code with respect to the datasheet. | Detecting the size and location of the parking space |
 | Dagu Motor Controller, Car and Battery | Robotic car | It is a 4-wheel-drive chassis with independent suspension for each of its spiked wheels. Each wheel is connected to a DC motor for 4-wheel-drive operation. | Dagu controller will be connected to the microcontroller, which will send commands to it. | Dagu car will simulate our project’s functionality on a smaller-scale. |
 | Bluetooth Device | Bluetooth connector | It is designed for establishing short-range wireless data communication between two microcontrollers or systems. | Receive commands through UART | Connect to phone to get command “start”|
 | Connector wires | Generic | - | - | To connect the components |
 | USB Cable | Generic | - | - | To connect the microcontoller to the PC |
+
+![](https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.st.com%2Fen%2Fevaluation-tools%2Fnucleo-l432kc.html&psig=AOvVaw00Fnt4rtK_5_BVE6r3Lqk8&ust=1668603772582000&source=images&cd=vfe&ved=0CBAQjRxqFwoTCOCJncufsPsCFQAAAAAdAAAAABAD)
 
 ### Software Requirements
 * **STMCubeMX**
