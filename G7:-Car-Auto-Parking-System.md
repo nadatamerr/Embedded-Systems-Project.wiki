@@ -3,9 +3,13 @@
 ## Group Members
 
 Mohamed Mohamed 900182267
+
 Nada El-Shenawy 900182782
+
 Nehal Fooda
+
 Karen Khafagy 900170445
+
 
 ## Abstract
 The field of automotive systems engineering's auto parking assistant systems is fresh and extremely promising. Driving is becoming increasingly difficult as congestion in modern cities increases. These methods are essential for any driver to discover a suitable parking space or to park in a small space without damaging his car or the nearby cars. The use of auto parking assistance devices could improve parking conditions overall. Additionally, a system like this can be quite helpful for elderly, disabled people and drivers who have limited mobility. The development of such systems is consequently a highly desirable project because the use of auto parking aid systems may boost parking safety.
