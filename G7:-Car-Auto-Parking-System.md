@@ -49,8 +49,7 @@ Project management, a run-time environment, build tools, source code editing, an
 
 
 ### Initial System Design
-![image](https://user-images.githubusercontent.com/73887463/201927185-5002ccf6-0445-4705-974f-c822b7d881c6.png)
-
+![image](https://user-images.githubusercontent.com/73887463/204681866-42afa49a-092b-4b11-84e9-3b3b4d3a7892.png)
 ### State Diagram 
 ![image](https://github.com/mohamedayman15069/ImagesForWeek4/blob/main/5ea25adb-eab1-48b7-8bc3-01db45fc1203.jpg?raw=true)
 
