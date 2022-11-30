@@ -50,8 +50,6 @@ Project management, a run-time environment, build tools, source code editing, an
 
 ### Block Diagram
 ![image](https://user-images.githubusercontent.com/73887463/204681866-42afa49a-092b-4b11-84e9-3b3b4d3a7892.png)
-### State Diagram 
-![image](https://github.com/mohamedayman15069/ImagesForWeek4/blob/main/5ea25adb-eab1-48b7-8bc3-01db45fc1203.jpg?raw=true)
 
 
 ## Progress I
@@ -72,10 +70,22 @@ Project management, a run-time environment, build tools, source code editing, an
 * When the distance moved is enough for the width of the car, this means that the spot fits both the width and depth of the car, so the car stops. 
 * The car then moves backwards until just before the parking spot and then moves to the left (90 degrees) to park perpendicular in the spot. 
 
+***
+
 ### Schematic Diagram
 ![image](https://user-images.githubusercontent.com/73887463/204679491-1b942d76-dd65-4f0f-98a4-ba07128842e0.png)
 
+***
 
+### Physical Connections
+![image](https://user-images.githubusercontent.com/73887463/204709370-b0cc748a-21da-42a2-a54a-30bb2e01f034.png)
+
+***
+
+### Demos
+https://drive.google.com/drive/folders/1-DRMwbTN2zE0dIFT8QKYzydUQVYXPJFn?usp=sharing
+
+***
 
 ## References
 https://create.arduino.cc/projecthub/Techatronic/automatic-car-parking-system-project-using-arduino-ba2cb8
