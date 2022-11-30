@@ -55,12 +55,17 @@ Project management, a run-time environment, build tools, source code editing, an
 
 
 ## Progress I
+
+### Implementation Details
 * To send commands to the bluetooth connector, we use the ArduinoBlue mobile application.
-* When the bluetooth connector receives the command, it propagates it to the microcontroller through UART1. 
+* When the bluetooth connector receives the command, it propagates it to the microcontroller through UART1 (baud rate 9600). 
 * When a command "S" is received, this means the car is in a parking garage, and thus should start looking for a parking spot. 
 * When "S" is received, the Dagu car starts moving forward and the sensor starts to check whether there is a parked car/obstacle or if the depth of the parking spot is suitable for the car to park. 
+* All commands send to the Dagu Motor controller are done through UART2 (baud rate 19200).
 * For this milestone, we are using 1 ultrasound sensor that checks parking spots on the right side of the car. 
-* When the sensor detects that there are no obstacles, it starts keeping track of the time where the right side of the car remains obstacle-free. 
+* To enable the ultrasound sensor, we send a 10us-pulse to the trig pulse.
+* The sensor then emits ultrasound signal that hits obstacles and then senses the same signal as it returns to it again. The propagation delay between sending and receiving this signal is used to calculate the distance between the sensor and the obstacles. 
+* When the sensor detects that there are no close obstacles, it starts keeping track of the time where the right side of the car remains obstacle-free. 
 * We use this time and the known speed of the car to calculate the forward distance moved while the sensor had no obstacles in its path. 
 * When the distance moved is enough for the width of the car, this means that the spot fits both the width and depth of the car, so the car stops. 
 * The car then moves backwards until just before the parking spot and then moves to the right (90 degrees) to parallel park in the spot. 
