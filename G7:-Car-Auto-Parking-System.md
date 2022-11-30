@@ -55,6 +55,8 @@ Project management, a run-time environment, build tools, source code editing, an
 
 
 ## Progress I
+### Pin Configurations
+![image](https://user-images.githubusercontent.com/73887463/204691674-b0bc70cf-84ee-441a-86ef-3aafb25cbbd1.png)
 
 ### Implementation Details
 * To send commands to the bluetooth connector, we use the ArduinoBlue mobile application.
