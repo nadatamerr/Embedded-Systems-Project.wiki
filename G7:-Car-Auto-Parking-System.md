@@ -54,5 +54,12 @@ Project management, a run-time environment, build tools, source code editing, an
 ### State Diagram 
 ![image](https://github.com/mohamedayman15069/ImagesForWeek4/blob/main/5ea25adb-eab1-48b7-8bc3-01db45fc1203.jpg?raw=true)
 
+
+## Progress I
+### Schematic
+![image](https://user-images.githubusercontent.com/73887463/204679491-1b942d76-dd65-4f0f-98a4-ba07128842e0.png)
+
+
+
 ## References
 https://create.arduino.cc/projecthub/Techatronic/automatic-car-parking-system-project-using-arduino-ba2cb8
