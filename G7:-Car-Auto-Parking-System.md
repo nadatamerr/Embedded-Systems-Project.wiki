@@ -51,6 +51,10 @@ Project management, a run-time environment, build tools, source code editing, an
 
 There is a cost with dealing with RTOS. RTOS increases the complexity of the project as well as the processing time. We decided to avoid the added complexity unless our system failed to meet its timing requirements. Fortunately, the system performed as well as we expected, so we did not see a need for sacrificing the simplicity of our design.  
 
+### Software Architecture
+
+Our software architecture is Round Robin with Interrupts. We send the trigger pulse to the three sensors in a round robin way and interrupts are fired when the distance is captured. When the distance is updated, the conditions are checked in the main function. 
+
 ### Block Diagram
 ![image](https://user-images.githubusercontent.com/73887463/204681866-42afa49a-092b-4b11-84e9-3b3b4d3a7892.png)
 
@@ -125,7 +129,13 @@ https://drive.google.com/drive/folders/1-DRMwbTN2zE0dIFT8QKYzydUQVYXPJFn?usp=sha
 ### Final Demos
 https://drive.google.com/drive/folders/18wFgaDCjw2sNjOZJGzztUJpGqNLoI0D7?usp=share_link
 
-### Limitations & Future Work
+### Limitations
+* Battery power were not constant, and are drained so quickly.
+* Ultrasonic sensors are low quality and not reading the exact same distances.
+* The unavailability of recharging the dagos batteries. 
+* Due to the quick draining of battery power, the speed of the car does not reflect the desired one.
+
+### Future Work
 * Our project is set in a closed environment, such that we know the distance between our car and the parked cars on each side. Also, we assume that our car is moving in a straight line that is not at a diagonal distance from the cars on either side. 
 * We assume that the cars are parked a certain way (parallel and perpendicular) based on the maximum width of the parked cars. However, this is a limitation because we did not account for one car that could be parked parallel where it should have parked perpendicular. In this case, we will detect the incorrectly parked car as the maximum and park according to that. A more accurate method would be using a camera and image processing to really detect which way the cars are parked. To be more specific, it is important to optimize over relating the desired slots with respect to the available ones using deep learning: CNN to extract the features from images 
 
