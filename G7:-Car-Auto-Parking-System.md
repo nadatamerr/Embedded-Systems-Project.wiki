@@ -127,9 +127,9 @@ https://drive.google.com/drive/folders/18wFgaDCjw2sNjOZJGzztUJpGqNLoI0D7?usp=sha
 
 ### Limitations & Future Work
 * Our project is set in a closed environment, such that we know the distance between our car and the parked cars on each side. Also, we assume that our car is moving in a straight line that is not at a diagonal distance from the cars on either side. 
-* We assume that the cars are parked a certain way (parallel and perpendicular) based on the maximum width of the parked cars. However, this is a limitation because we did not account for one car that could be parked parallel where it should have parked perpendicular. In this case, we will detect the incorrectly parked car as the maximum and park according to that. A more accurate method would be using a camera and image processing to really detect which way the cars are parked. 
-* We chose a default of perpendicular parking in case the car finds an empty spot before detecting how others parked. However, this is not accurate. 
+* We assume that the cars are parked a certain way (parallel and perpendicular) based on the maximum width of the parked cars. However, this is a limitation because we did not account for one car that could be parked parallel where it should have parked perpendicular. In this case, we will detect the incorrectly parked car as the maximum and park according to that. A more accurate method would be using a camera and image processing to really detect which way the cars are parked. To be more specific, it is important to optimize over relating the desired slots with respect to the available ones using deep learning: CNN to extract the features from images 
 
+* We chose a default of perpendicular parking in case the car finds an empty spot before detecting how others parked. However, this is not accurate. 
 
 ## References
 https://create.arduino.cc/projecthub/Techatronic/automatic-car-parking-system-project-using-arduino-ba2cb8
