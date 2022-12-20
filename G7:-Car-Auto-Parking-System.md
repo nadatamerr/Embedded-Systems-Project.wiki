@@ -47,6 +47,9 @@ Through a step-by-step procedure, STM32CubeMX is a graphical tool that facilitat
 
 Project management, a run-time environment, build tools, source code editing, and code debugging are all combined in the Vision IDE into one efficient environment. uVision is simple to use and speeds up the design of embedded applications.
 
+* Why not RTOS?
+
+There is a cost with dealing with RTOS. RTOS increases the complexity of the project as well as the processing time. We decided to avoid the added complexity unless our system failed to meet its timing requirements. Fortunately, the system performed as well as we expected, so we did not see a need for sacrificing the simplicity of our design.  
 
 ### Block Diagram
 ![image](https://user-images.githubusercontent.com/73887463/204681866-42afa49a-092b-4b11-84e9-3b3b4d3a7892.png)
@@ -86,6 +89,47 @@ Project management, a run-time environment, build tools, source code editing, an
 https://drive.google.com/drive/folders/1-DRMwbTN2zE0dIFT8QKYzydUQVYXPJFn?usp=sharing
 
 ***
+
+## Progress II
+
+### Pin Configurations
+![image](https://user-images.githubusercontent.com/73887463/208608547-3c828cd2-91bf-465b-8236-157c134de9d8.png)
+
+### Implementation Details & Features
+* To send commands to the Bluetooth connector, we use the Arduino Blue mobile application.
+* When the Bluetooth connector receives the command, it propagates it to the microcontroller through UART1 (baud rate 9600). 
+* When a command "S" is received, this means the car is in a parking garage, and thus should start looking for a parking spot. 
+* When "S" is received, the Dagu car starts moving forward and the sensor starts to check whether there is a parked car/obstacle or if the depth of the parking spot is suitable for the car to park. 
+* We are using 3 ultrasound sensors: on the right, left and front of the car.
+* All commands send to the Dagu Motor controller are done through UART2 (baud rate 19200).
+* To enable the ultrasound sensors, we send a 10us-pulse to each trig pin.
+* The sensors then emit ultrasound signal that hits obstacles and then senses the same signal as it returns to it again. The propagation delay between sending and receiving this signal is used to calculate the distance between the sensor and the obstacles.
+* As the car looks for a spot, it detects and calculates 2 distances (illustrated in the figure below)
+1. The distances between each parked car/obstacle (shown in yellow). This value is compared with the known dimensions of the Dagu car, to be able to decide whether or not the car would fit/would be able to park in a certain spot.
+2.  The distances between the start and end of the parked cars (shown in red). We detect the start and end of the parked cars by detecting the change in calculated depth of the parking spots. Whenever a new distance is calculated (the width of another parked car), we compare it with the last detected car width and take the maximum value. We do this on each side separately, in order to have a value of the maximum car width of the parked cars on each side. The purpose of calculating this distance is to 
+* Each of these two distances are calculated as follows. Let's take the first one as an example (yellow). The sensor detects that the depth is greater than a certain set threshold, which means that there is no obstacle here. We start a counter. While there still is no obstacle, we increment the counter. When an object is detected, we stop the counter. This counter reflects the loop iterations, which we multiply by the delay for each iteration, to get the time in seconds. Distance = speed * time, we set the car to have a constant speed of 20 cm/s. We multiply speed*time to get the distance between the cars. Similarly, we can calculate the width of the cars. 
+
+![image](https://user-images.githubusercontent.com/73887463/208601618-5af582dc-344d-4520-8e25-49314e6fb4db.png)
+ 
+* Now we have a maximum car width for each side of the car. The purpose of detecting this distance is to be able to make a good assumption on how the cars on each side are parked (parallel or perpendicular). If the max width is greater than some set threshold, then we will assume that the cars are parked parallel to the street, and vice versa. 
+* If we find an empty parking spot before the car detects any other parked cars (to see which way to park), we assume the default is to park perpendicular. We chose this as the default as it is the more compact parking option. 
+* The final case we handled is that the car has passed through the parking garage and found no empty spots. For this case, we use the ultrasound sensor on the front of the car to detect obstacles/walls. Whenever the front sensor finds an obstacle, within a certain set threshold, the car stops.
+
+
+### Updated Schematic Diagram
+![image](https://user-images.githubusercontent.com/73887463/208605569-dabedc4d-b30e-44ea-9632-005dfdbe1141.png)
+
+### Physical Connections
+![image](https://user-images.githubusercontent.com/73887463/208608486-a0507e3c-f76f-4dd7-bdb6-09da98444eca.png)
+
+### Final Demos
+https://drive.google.com/drive/folders/18wFgaDCjw2sNjOZJGzztUJpGqNLoI0D7?usp=share_link
+
+### Limitations & Future Work
+* Our project is set in a closed environment, such that we know the distance between our car and the parked cars on each side. Also, we assume that our car is moving in a straight line that is not at a diagonal distance from the cars on either side. 
+* We assume that the cars are parked a certain way (parallel and perpendicular) based on the maximum width of the parked cars. However, this is a limitation because we did not account for one car that could be parked parallel where it should have parked perpendicular. In this case, we will detect the incorrectly parked car as the maximum and park according to that. A more accurate method would be using a camera and image processing to really detect which way the cars are parked. 
+* We chose a default of perpendicular parking in case the car finds an empty spot before detecting how others parked. However, this is not accurate. 
+
 
 ## References
 https://create.arduino.cc/projecthub/Techatronic/automatic-car-parking-system-project-using-arduino-ba2cb8
